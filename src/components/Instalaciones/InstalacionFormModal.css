@@ -1,0 +1,18 @@
+.instalacion-modal {
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.proxima-mant {
+  font-size: 0.9rem;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}

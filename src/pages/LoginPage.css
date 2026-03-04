@@ -1,0 +1,74 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-bg) 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+}
+
+.login-brand svg {
+  margin-bottom: 0.5rem;
+}
+
+.login-brand h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.login-brand p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.login-btn {
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.login-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.login-back {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.login-back:hover {
+  color: var(--color-primary);
+}

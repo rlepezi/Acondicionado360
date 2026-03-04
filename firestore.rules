@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Solo usuarios autenticados y que el documento pertenezca al técnico (tecnicoId == uid)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isTecnico(tecnicoId) {
+      return isAuthenticated() && request.auth.uid == tecnicoId;
+    }
+    // Crear: el nuevo documento debe tener tecnicoId == uid
+    function canCreate() {
+      return isAuthenticated() && request.resource.data.tecnicoId == request.auth.uid;
+    }
+    // Leer/actualizar/eliminar: el documento existente debe tener tecnicoId == uid
+    function canAccess() {
+      return isAuthenticated() && resource.data.tecnicoId == request.auth.uid;
+    }
+
+    // Perfil del usuario: solo su propio documento
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Clientes: solo si tecnicoId coincide
+    match /clientes/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Instalaciones
+    match /instalaciones/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Servicios
+    match /servicios/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Inventario
+    match /inventario/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Productos: técnico dueño (CRUD). Público: solo lectura si visible
+    match /productos/{docId} {
+      allow read: if resource.data.visible == true || canAccess();
+      allow update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Ofertas: técnico dueño (CRUD). Público: solo lectura si activa
+    match /ofertas/{docId} {
+      allow read: if resource.data.activa == true || canAccess();
+      allow update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Config pública (whatsapp, nombre): lectura abierta; escritura solo dueño
+    match /config_publica/{tecnicoId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.uid == tecnicoId;
+    }
+
+    // Base de precios
+    match /pricebook_items/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+    }
+
+    // Cotizaciones: solo el técnico dueño
+    match /cotizaciones/{docId} {
+      allow read, update, delete: if canAccess();
+      allow create: if canCreate();
+      // Subcolección historial: solo si la cotización padre pertenece al usuario
+      match /historial/{historialId} {
+        allow read, create: if isAuthenticated() && get(/databases/$(database)/documents/cotizaciones/$(docId)).data.tecnicoId == request.auth.uid;
+      }
+    }
+  }
+}

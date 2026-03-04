@@ -1,0 +1,68 @@
+.whatsapp-page {
+  max-width: 900px;
+}
+
+.whatsapp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.whatsapp-form h2,
+.whatsapp-preview h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.whatsapp-form .label,
+.whatsapp-form .input,
+.whatsapp-form select {
+  margin-bottom: 0.75rem;
+}
+
+.whatsapp-form .label {
+  margin-top: 0.5rem;
+}
+
+.whatsapp-form .label:first-of-type {
+  margin-top: 0;
+}
+
+.preview-mensaje {
+  background: var(--color-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  margin-bottom: 1rem;
+  min-height: 80px;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.whatsapp-info {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.whatsapp-info code {
+  background: var(--color-bg);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}

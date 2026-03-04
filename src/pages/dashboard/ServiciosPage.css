@@ -1,0 +1,76 @@
+.servicios-page {
+  max-width: 800px;
+}
+
+.servicios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.servicio-card {
+  padding: 1.25rem;
+}
+
+.servicio-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.servicio-tipo {
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.servicio-tipo.mantencion {
+  background: rgba(0, 200, 83, 0.2);
+  color: var(--color-accent-dark);
+}
+
+.servicio-tipo.reparacion {
+  background: rgba(198, 40, 40, 0.15);
+  color: var(--color-danger);
+}
+
+.servicio-fecha {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.servicio-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.servicio-actions .btn {
+  padding: 0.4rem;
+}
+
+.servicio-cliente {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.servicio-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.servicio-insumos {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.servicio-costo {
+  font-weight: 700;
+  color: var(--color-primary);
+}
